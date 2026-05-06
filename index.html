@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Body Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>
+<h1>🧬 Human Body Explorer</h1>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="elements.html">Elements Table</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Explore the Chemistry of the Human Body</h2>
+<p>
+Click on the organs to discover the important chemical elements,
+their functions, deficiency effects, and nutrition sources.
+</p>
+</section>
+
+<div class="stage">
+
+<svg viewBox="0 0 200 520" class="bodySVG">
+
+<!-- BODY -->
+<circle cx="100" cy="40" r="25" class="outline"/>
+<rect x="70" y="70" width="60" height="120" rx="20" class="outline"/>
+<rect x="40" y="80" width="25" height="120" rx="15" class="outline"/>
+<rect x="135" y="80" width="25" height="120" rx="15" class="outline"/>
+<rect x="75" y="190" width="20" height="160" rx="10" class="outline"/>
+<rect x="105" y="190" width="20" height="160" rx="10" class="outline"/>
+
+<!-- ORGANS -->
+<ellipse cx="88" cy="105" rx="18" ry="22" class="lung"/>
+<ellipse cx="112" cy="105" rx="18" ry="22" class="lung"/>
+
+<path d="M100 125
+C90 110,70 120,80 140
+C90 160,100 150,100 145
+C100 150,110 160,120 140
+C130 120,110 110,100 125Z"
+class="heart"/>
+
+<ellipse cx="85" cy="210" rx="12" ry="20" class="kidney"/>
+<ellipse cx="115" cy="210" rx="12" ry="20" class="kidney"/>
+
+<!-- CLICK AREAS -->
+<circle cx="100" cy="40" r="25" class="click" onclick="showInfo('brain')"/>
+<ellipse cx="100" cy="105" rx="40" ry="30" class="click" onclick="showInfo('lungs')"/>
+<path d="M100 125
+C90 110,70 120,80 140
+C90 160,100 150,100 145
+C100 150,110 160,120 140
+C130 120,110 110,100 125Z"
+class="click"
+onclick="showInfo('heart')"/>
+
+<rect x="40" y="80" width="25" height="120"
+class="click" onclick="showInfo('muscle')"/>
+
+<rect x="75" y="190" width="50" height="160"
+class="click" onclick="showInfo('bone')"/>
+
+<ellipse cx="100" cy="210" rx="40" ry="25"
+class="click" onclick="showInfo('kidney')"/>
+
+</svg>
+
+</div>
+
+<div class="panel" id="panel">
+
+<h2 id="title"></h2>
+
+<div id="content"></div>
+
+<button onclick="closePanel()">Close</button>
+
+</div>
+
+<script>
+
+const data = {
+
+brain:{
+title:"🧠 Brain",
+text:`
+<b>Main Elements:</b><br>
+Oxygen, Carbon, Hydrogen, Nitrogen, Phosphorus<br><br>
+
+<b>Functions:</b><br>
+• Controls memory and intelligence<br>
+• Sends electrical signals through neurons<br>
+• Controls emotions and movement<br><br>
+
+<b>Chemistry:</b><br>
+The brain depends heavily on oxygen and glucose to produce ATP energy.
+Neurons communicate using ions like sodium and potassium.<br><br>
+
+<b>Interesting Facts:</b><br>
+• Uses about 20% of body oxygen<br>
+• Contains nearly 86 billion neurons<br>
+• Works 24/7 even while sleeping<br><br>
+
+<b>Deficiency Effects:</b><br>
+Low oxygen can cause dizziness, memory problems, or brain damage.<br><br>
+
+<b>Foods:</b><br>
+Fish, walnuts, eggs, blueberries, dark chocolate
+`
+},
+
+heart:{
+title:"❤️ Heart",
+text:`
+<b>Main Elements:</b><br>
+Iron, Potassium, Sodium, Magnesium<br><br>
+
+<b>Functions:</b><br>
+• Pumps blood through the body<br>
+• Supplies oxygen and nutrients<br>
+• Maintains blood pressure<br><br>
+
+<b>Chemistry:</b><br>
+Potassium and sodium ions help create electrical impulses
+that control heartbeat rhythm.<br><br>
+
+<b>Interesting Facts:</b><br>
+• Beats over 100,000 times daily<br>
+• Pumps around 7,500 liters of blood each day<br><br>
+
+<b>Deficiency Effects:</b><br>
+Iron deficiency may cause anemia and tiredness.<br>
+Low potassium can lead to irregular heartbeat.<br><br>
+
+<b>Foods:</b><br>
+Spinach, bananas, meat, avocado, beans
+`
+},
+
+lungs:{
+title:"🫁 Lungs",
+text:`
+<b>Main Elements:</b><br>
+Oxygen, Carbon, Hydrogen<br><br>
+
+<b>Functions:</b><br>
+• Bring oxygen into the body<br>
+• Remove carbon dioxide<br>
+• Support breathing and energy production<br><br>
+
+<b>Chemistry:</b><br>
+Gas exchange occurs in alveoli where oxygen diffuses into blood
+and carbon dioxide leaves the body.<br><br>
+
+<b>Interesting Facts:</b><br>
+• Humans breathe about 20,000 times per day<br>
+• The lungs contain over 300 million alveoli<br><br>
+
+<b>Deficiency Effects:</b><br>
+Low oxygen causes fatigue, dizziness, and breathing problems.<br><br>
+
+<b>Foods:</b><br>
+Leafy greens, apples, berries, water
+`
+},
+
+muscle:{
+title:"💪 Muscles",
+text:`
+<b>Main Elements:</b><br>
+Magnesium, Calcium, Potassium, Protein Nitrogen<br><br>
+
+<b>Functions:</b><br>
+• Produce movement<br>
+• Generate strength<br>
+• Help posture and balance<br><br>
+
+<b>Chemistry:</b><br>
+Muscle contraction depends on calcium ions and ATP energy.<br><br>
+
+<b>Interesting Facts:</b><br>
+• The body contains more than 600 muscles<br>
+• Muscles produce body heat during movement<br><br>
+
+<b>Deficiency Effects:</b><br>
+Low magnesium or potassium can cause cramps and weakness.<br><br>
+
+<b>Foods:</b><br>
+Chicken, eggs, yogurt, bananas, nuts
+`
+},
+
+bone:{
+title:"🦴 Bones",
+text:`
+<b>Main Elements:</b><br>
+Calcium, Phosphorus, Magnesium<br><br>
+
+<b>Functions:</b><br>
+• Support the body structure<br>
+• Protect organs<br>
+• Store minerals<br><br>
+
+<b>Chemistry:</b><br>
+Bones contain calcium phosphate crystals that give hardness and strength.<br><br>
+
+<b>Interesting Facts:</b><br>
+• Adults have 206 bones<br>
+• Bone marrow creates blood cells<br><br>
+
+<b>Deficiency Effects:</b><br>
+Calcium deficiency causes weak bones and fractures.<br><br>
+
+<b>Foods:</b><br>
+Milk, cheese, yogurt, almonds
+`
+},
+
+kidney:{
+title:"🩺 Kidneys",
+text:`
+<b>Main Elements:</b><br>
+Sodium, Potassium, Water, Chlorine<br><br>
+
+<b>Functions:</b><br>
+• Filter blood<br>
+• Remove waste<br>
+• Balance body fluids<br><br>
+
+<b>Chemistry:</b><br>
+Kidneys regulate electrolyte concentration and pH balance in blood.<br><br>
+
+<b>Interesting Facts:</b><br>
+• Filter about 50 gallons of blood daily<br>
+• Help control blood pressure<br><br>
+
+<b>Deficiency Effects:</b><br>
+Poor kidney function can cause toxin buildup and swelling.<br><br>
+
+<b>Foods:</b><br>
+Water, berries, apples, fish
+`
+}
+
+};
+
+function showInfo(type){
+
+document.getElementById("panel").classList.add("active");
+
+document.getElementById("title").innerHTML=data[type].title;
+
+document.getElementById("content").innerHTML=data[type].text;
+
+}
+
+function closePanel(){
+document.getElementById("panel").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
